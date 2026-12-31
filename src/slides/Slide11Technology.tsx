@@ -1,4 +1,4 @@
-import { Code2, Layers3, Palette, Database, Workflow, Boxes, Cpu } from "lucide-react";
+import { Code2, Layers3, Database, Workflow, Boxes, Cpu } from "lucide-react";
 import { SlideFrame } from "../components/SlideFrame";
 
 const tools = [
