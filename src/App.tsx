@@ -4,7 +4,8 @@ import type { RevealApi } from "reveal.js";
 import { ArrowLeft, ArrowRight, BookOpen, Expand, HelpCircle, List, MessageSquareText, X } from "lucide-react";
 import { slideDeck } from "./slides";
 
-type SlideChangeEvent = { indexh: number };
+type Overlay = "overview" | "notes" | "help" | null;
+
 function twoDigits(value: number) {
   return String(value).padStart(2, "0");
 }
