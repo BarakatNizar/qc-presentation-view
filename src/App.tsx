@@ -5,18 +5,6 @@ import { ArrowLeft, ArrowRight, BookOpen, Expand, HelpCircle, List, MessageSquar
 import { slideDeck } from "./slides";
 
 type SlideChangeEvent = { indexh: number };
-type DeckApi = {
-  initialize: () => Promise<void> | void;
-  destroy: () => void;
-  on: (eventName: string, callback: (event: SlideChangeEvent) => void) => void;
-  off: (eventName: string, callback: (event: SlideChangeEvent) => void) => void;
-  next: () => void;
-  prev: () => void;
-  slide: (indexh: number) => void;
-};
-
-type Overlay = "overview" | "notes" | "help" | null;
-
 function twoDigits(value: number) {
   return String(value).padStart(2, "0");
 }
@@ -134,7 +122,7 @@ export default function App() {
           deckRef.current = deck;
           setReady(true);
         }}
-        onSlideChange={(event) => setCurrentIndex(event.indexh)}
+        onSlideChange={(event) => setCurrentIndex((event as Event & { indexh: number }).indexh)}
       >
         {slideDeck.map(({ id, notes, Component }) => (
           <Slide key={id} background="#0e0c09" notes={notes}>
