@@ -3,7 +3,7 @@ import { BrandLockup, UniversityLockup } from "../components/Brand";
 
 export default function Slide01Cover() {
   return (
-    <section className="qc-slide cover-slide" data-background="#0e0c09">
+    <div className="qc-slide cover-slide">
       <div className="cover-orbit orbit-one" />
       <div className="cover-orbit orbit-two" />
       <div className="cover-orbit orbit-three" />
@@ -53,6 +53,6 @@ export default function Slide01Cover() {
           <span className="cover-page">01 / 15</span>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
-import "reveal.js/dist/reveal.css";
+import "reveal.js/reveal.css";
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(

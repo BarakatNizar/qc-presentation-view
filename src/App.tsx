@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import Reveal from "reveal.js";
+import { Deck, Slide } from "@revealjs/react";
+import type { RevealApi } from "reveal.js";
 import { ArrowLeft, ArrowRight, BookOpen, Expand, HelpCircle, List, MessageSquareText, X } from "lucide-react";
 import { slideDeck } from "./slides";
 
@@ -21,62 +22,11 @@ function twoDigits(value: number) {
 }
 
 export default function App() {
-  const revealRootRef = useRef<HTMLDivElement>(null);
-  const deckRef = useRef<DeckApi | null>(null);
+  const deckRef = useRef<RevealApi | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [ready, setReady] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
-
-  useEffect(() => {
-    if (!revealRootRef.current) return;
-
-    const reveal = new Reveal(revealRootRef.current, {
-      width: 1600,
-      height: 900,
-      margin: 0,
-      minScale: 0.18,
-      maxScale: 1.4,
-      center: true,
-      controls: false,
-      progress: false,
-      slideNumber: false,
-      keyboard: false,
-      touch: true,
-      overview: false,
-      hash: false,
-      rtl: true,
-      navigationMode: "linear",
-      transition: "slide",
-      backgroundTransition: "fade",
-      transitionSpeed: "slow",
-      viewDistance: 3,
-      mobileViewDistance: 2,
-    });
-
-    const deck = reveal as unknown as DeckApi;
-    deckRef.current = deck;
-
-    const handleSlideChanged = (event: SlideChangeEvent) => {
-      setCurrentIndex(event.indexh);
-    };
-
-    deck.on("slidechanged", handleSlideChanged);
-
-    let active = true;
-    Promise.resolve(deck.initialize()).then(() => {
-      if (!active) return;
-      setReady(true);
-      setCurrentIndex(0);
-    });
-
-    return () => {
-      active = false;
-      deck.off("slidechanged", handleSlideChanged);
-      deck.destroy();
-      deckRef.current = null;
-    };
-  }, []);
 
   useEffect(() => {
     const handleFullscreenChange = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -156,11 +106,42 @@ export default function App() {
       <div className="ambient ambient-gold" />
       <div className="ambient ambient-mint" />
 
-      <div className="reveal qc-reveal" ref={revealRootRef}>
-        <div className="slides">
-          {slideDeck.map(({ id, Component }) => <Component key={id} />)}
-        </div>
-      </div>
+      <Deck
+        deckRef={deckRef}
+        config={{
+          width: 1600,
+          height: 900,
+          margin: 0,
+          minScale: 0.18,
+          maxScale: 1.4,
+          center: true,
+          controls: false,
+          progress: false,
+          slideNumber: false,
+          keyboard: false,
+          touch: true,
+          overview: false,
+          hash: false,
+          rtl: true,
+          navigationMode: "linear",
+          transition: "slide",
+          backgroundTransition: "fade",
+          transitionSpeed: "slow",
+          viewDistance: 3,
+          mobileViewDistance: 2,
+        }}
+        onReady={(deck) => {
+          deckRef.current = deck;
+          setReady(true);
+        }}
+        onSlideChange={(event) => setCurrentIndex(event.indexh)}
+      >
+        {slideDeck.map(({ id, notes, Component }) => (
+          <Slide key={id} background="#0e0c09" notes={notes}>
+            <Component />
+          </Slide>
+        ))}
+      </Deck>
 
       <div className="presentation-progress" aria-hidden="true">
         <span style={{ width: `${progress}%` }} />

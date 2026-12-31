@@ -2,7 +2,7 @@
 
 ## Direction
 
-Build an Arabic-first, browser-based graduation presentation with React, TypeScript, Vite, and Reveal.js. Preserve the 15 authored slide sections found in the supplied HTML, their sequence, the project terminology, and the original warm dark identity (near-black, amber/gold, mint, ivory).
+Build an Arabic-first, browser-based graduation presentation with React, TypeScript, Vite, Reveal.js 6, and the official @revealjs/react wrapper. Preserve the 15 authored slide sections found in the supplied HTML, their sequence, the project terminology, and the original warm dark identity (near-black, amber/gold, mint, ivory).
 
 The embedded font and image data were removed from the supplied HTML. This rebuild therefore uses an Arabic font stack with optional online IBM Plex Sans Arabic / Noto Sans Arabic loading, plus original CSS/SVG illustrations. It does not pretend the missing source screenshots or diagrams were recovered.
 
@@ -37,7 +37,7 @@ The embedded font and image data were removed from the supplied HTML. This rebui
 
 ## Interaction
 
-- Reveal.js handles slide sizing, transitions, and touch navigation.
+- The official @revealjs/react wrapper owns slide rendering and Reveal.js lifecycle/synchronization; Reveal.js handles sizing, transitions, and touch navigation.
 - Custom controls provide previous/next, slide overview, notes, fullscreen, and keyboard help.
 - Keyboard: Left / Space = next, Right = previous, Home / End = first / last, O = overview, N = notes, F = fullscreen, Escape = close overlay.
 - Presenter notes are kept alongside slide metadata and can be opened from the toolbar.

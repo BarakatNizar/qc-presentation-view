@@ -3,7 +3,7 @@ import { BrandLockup } from "../components/Brand";
 
 export default function Slide15Closing() {
   return (
-    <section className="qc-slide closing-slide" data-background="#0e0c09">
+    <div className="qc-slide closing-slide">
       <div className="closing-glow" />
       <div className="closing-orbit closing-orbit-a" />
       <div className="closing-orbit closing-orbit-b" />
@@ -17,6 +17,6 @@ export default function Slide15Closing() {
         <BrandLockup />
       </div>
       <span className="closing-page">15 / 15</span>
-    </section>
+    </div>
   );
 }

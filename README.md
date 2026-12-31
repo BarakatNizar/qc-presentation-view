@@ -4,7 +4,7 @@ A maintainable, Arabic-first graduation-project presentation for Qalamoon Compas
 
 ## Stack
 - React + TypeScript + Vite
-- Reveal.js for slide scaling, transitions, navigation, and touch support
+- Reveal.js 6 with the official @revealjs/react wrapper for slide scaling, transitions, navigation, and touch support
 - Lucide React for interface icons
 - Custom SVG/CSS diagrams and UI illustrations
 

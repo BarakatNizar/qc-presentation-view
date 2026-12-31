@@ -13,7 +13,7 @@ type SlideFrameProps = {
 
 export function SlideFrame({ number, eyebrow, title, lead, children, className = "" }: SlideFrameProps) {
   return (
-    <section className="qc-slide" data-background="#0e0c09">
+    <div className="qc-slide">
       <div className={`slide-frame ${className}`}>
         <div className="slide-topline">
           <span className="topline-brand"><Compass size={17} /> QALAMOON COMPASS</span>
@@ -31,7 +31,7 @@ export function SlideFrame({ number, eyebrow, title, lead, children, className =
           <span className="slide-number">{number} <b>/ 15</b></span>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 

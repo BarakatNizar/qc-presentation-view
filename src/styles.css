@@ -42,7 +42,7 @@ bdi { unicode-bidi: isolate; }
 .ambient { position: absolute; z-index: -1; width: 460px; height: 460px; border-radius: 50%; filter: blur(115px); pointer-events: none; opacity: .14; }
 .ambient-gold { top: -240px; left: -120px; background: #b87918; }
 .ambient-mint { bottom: -300px; right: 4%; background: #258f73; opacity: .07; }
-.qc-reveal { position: absolute; inset: 0; background: transparent; }
+.reveal { position: absolute; inset: 0; background: transparent; }
 .reveal .slides { text-align: right; direction: rtl; }
 .reveal .slides section {
   text-align: right;
@@ -51,7 +51,7 @@ bdi { unicode-bidi: isolate; }
   padding: 0 !important;
   overflow: hidden;
 }
-.reveal .slides section.qc-slide { height: 900px; }
+.qc-slide { width: 1600px; height: 900px; }
 .reveal .slides section .slide-frame,
 .reveal .slides section .cover-frame { margin: 0; }
 .reveal .slides section img { max-height: none; max-width: none; }
