@@ -25,7 +25,7 @@ const workflowVideos: WorkflowVideo[] = [
     kind: "full",
     accent: "gold",
     Icon: Workflow,
-    videoUrl: "",
+    videoUrl: "/videos/full-presentation.mp4",
     thumbnailUrl: "",
   },
   {
@@ -36,7 +36,7 @@ const workflowVideos: WorkflowVideo[] = [
     kind: "admin",
     accent: "violet",
     Icon: ShieldCheck,
-    videoUrl: "",
+    videoUrl: "/videos/Admin Lap.mp4",
     thumbnailUrl: "",
   },
   {
@@ -47,7 +47,7 @@ const workflowVideos: WorkflowVideo[] = [
     kind: "supervisor",
     accent: "mint",
     Icon: FolderKanban,
-    videoUrl: "",
+    videoUrl: "/videos/supervisor-lap.mp4",
     thumbnailUrl: "",
   },
   {
@@ -58,7 +58,7 @@ const workflowVideos: WorkflowVideo[] = [
     kind: "student",
     accent: "blue",
     Icon: GraduationCap,
-    videoUrl: "",
+    videoUrl: "/videos/student-lap.mp4",
     thumbnailUrl: "",
   },
 ];

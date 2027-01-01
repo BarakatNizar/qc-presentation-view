@@ -3109,3 +3109,84 @@ bdi {
   background: #0009;
   filter: blur(22px);
 }
+
+
+
+
+
+
+
+.brand-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  transform-origin: center;
+  --compass-highlight: #d97706; /* Adjust to your brand's accent color */
+}
+
+.brand-lockup-light .brand-symbol {
+  --compass-highlight: #fbbf24; /* Lighter highlight for dark backgrounds */
+}
+
+/* Target the SVG inside .brand-symbol */
+.brand-symbol svg {
+  animation: compass-search 8s infinite;
+  will-change: transform, filter, color;
+}
+
+@keyframes compass-search {
+  /* 1. Spin fast clockwise & gradually stop */
+  0% {
+    transform: rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.15, 0.85, 0.25, 1);
+  }
+  28% {
+    transform: rotate(720deg) scale(1);
+    color: inherit;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  /* 2. Highlight: found direction #1 */
+  34%, 44% {
+    transform: rotate(720deg) scale(1.18);
+    color: var(--compass-highlight);
+    filter: drop-shadow(0 0 8px var(--compass-highlight));
+  }
+
+  /* 3. Settle back down before reversing */
+  50% {
+    transform: rotate(720deg) scale(1);
+    color: inherit;
+    filter: drop-shadow(0 0 0 transparent);
+    animation-timing-function: cubic-bezier(0.15, 0.85, 0.25, 1);
+  }
+
+  /* 4. Spin fast counter-clockwise & gradually stop */
+  78% {
+    transform: rotate(0deg) scale(1);
+    color: inherit;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  /* 5. Highlight: found direction #2 */
+  84%, 94% {
+    transform: rotate(0deg) scale(1.18);
+    color: var(--compass-highlight);
+    filter: drop-shadow(0 0 8px var(--compass-highlight));
+  }
+
+  /* 6. Return to neutral state for seamless loop */
+  100% {
+    transform: rotate(0deg) scale(1);
+    color: inherit;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+/* Optional: Respect user accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  .brand-symbol svg {
+    animation: none;
+  }
+}

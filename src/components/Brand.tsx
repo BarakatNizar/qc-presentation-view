@@ -1,9 +1,10 @@
 import { Compass } from "lucide-react";
-
 export function BrandLockup({ light = false }: { light?: boolean }) {
   return (
     <div className={light ? "brand-lockup brand-lockup-light" : "brand-lockup"}>
-      <div className="brand-symbol"><Compass size={32} strokeWidth={1.4} /></div>
+      <div className="brand-symbol" style={{ flexShrink: 0 }}>
+        <Compass size={32} strokeWidth={1.4} />
+      </div>
       <div>
         <strong>بوصلة القلمون</strong>
         <span>QALAMOON COMPASS</span>
