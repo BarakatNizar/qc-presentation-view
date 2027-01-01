@@ -8,33 +8,21 @@ import Slide05ReferenceStudy from "./Slide05ReferenceStudy";
 import Slide06Kanban from "./Slide06Kanban";
 import Slide07Workflow from "./Slide07Workflow";
 import Slide08UseCases from "./Slide08UseCases";
-import Slide09Architecture from "./Slide09Architecture";
-import Slide10Identity from "./Slide10Identity";
-import Slide11Technology from "./Slide11Technology";
-import Slide12Services from "./Slide12Services";
-import Slide13Future from "./Slide13Future";
-import Slide14Demo from "./Slide14Demo";
-import Slide15Closing from "./Slide15Closing";
-
+import Slide09ActivityUpload from "./Slide09ActivityUpload";
+import Slide10ActivitySuggestions from "./Slide10ActivitySuggestions";
+import Slide11ActivityTranslation from "./Slide11ActivityTranslation";
+import Slide12ClassDiagram from "./Slide12ClassDiagram";
+import Slide13Architecture from "./Slide13Architecture";
+import Slide14Identity from "./Slide14Identity";
+import Slide15Technology from "./Slide15Technology";
+import Slide16Services from "./Slide16Services";
+import Slide17Future from "./Slide17Future";
+import Slide18Demo from "./Slide18Demo";
+import Slide19Closing from "./Slide19Closing";
 const components: ComponentType[] = [
-  Slide01Cover,
-  Slide02Overview,
-  Slide03Problem,
-  Slide04Objectives,
-  Slide05ReferenceStudy,
-  Slide06Kanban,
-  Slide07Workflow,
-  Slide08UseCases,
-  Slide09Architecture,
-  Slide10Identity,
-  Slide11Technology,
-  Slide12Services,
-  Slide13Future,
-  Slide14Demo,
-  Slide15Closing,
+  Slide01Cover,Slide02Overview,Slide03Problem,Slide04Objectives,Slide05ReferenceStudy,
+  Slide06Kanban,Slide07Workflow,Slide08UseCases,Slide09ActivityUpload,Slide10ActivitySuggestions,
+  Slide11ActivityTranslation,Slide12ClassDiagram,Slide13Architecture,Slide14Identity,
+  Slide15Technology,Slide16Services,Slide17Future,Slide18Demo,Slide19Closing,
 ];
-
-export const slideDeck = slideMeta.map((meta, index) => ({
-  ...meta,
-  Component: components[index],
-}));
+export const slideDeck = slideMeta.map((meta,index)=>({...meta,Component:components[index]}));

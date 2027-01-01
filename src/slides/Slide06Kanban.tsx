@@ -1,11 +1,12 @@
-import { CheckCircle2, CircleDot, ClipboardList, Eye, Layers3 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CheckCircle2, CircleDot, ClipboardList, Eye } from "lucide-react";
 import { SlideFrame } from "../components/SlideFrame";
 
 const stages = [
-  { id: "01", name: "قائمة العمل", detail: "تجميع المهام وترتيب أولوياتها.", className: "stage-backlog", Icon: ClipboardList, task: "تجهيز ملخص المشروع" },
-  { id: "02", name: "قيد التنفيذ", detail: "سحب مهمة مع مراعاة حد العمل الجاري.", className: "stage-progress", Icon: CircleDot, task: "تحليل المستندات" },
-  { id: "03", name: "المراجعة والتحقق", detail: "مراجعة الناتج والتحقق من المتطلبات.", className: "stage-review", Icon: Eye, task: "مراجعة الحقول المستخرجة" },
-  { id: "04", name: "مكتمل", detail: "إغلاق المهمة بعد استيفاء معاييرها.", className: "stage-done", Icon: CheckCircle2, task: "اعتماد ملخص المشروع" },
+  { id: "01", title: "قائمة العمل", detail: "تجميع المهام وترتيب أولوياتها.", Icon: ClipboardList, tone: "gold" },
+  { id: "02", title: "قيد التنفيذ", detail: "سحب مهمة مع مراعاة حد العمل الجاري.", Icon: CircleDot, tone: "blue" },
+  { id: "03", title: "المراجعة والتحقق", detail: "مراجعة الناتج والتحقق من المتطلبات.", Icon: Eye, tone: "violet" },
+  { id: "04", title: "مكتمل", detail: "إغلاق المهمة بعد استيفاء معاييرها.", Icon: CheckCircle2, tone: "mint" },
 ];
 
 const reasons = [
@@ -16,35 +17,35 @@ const reasons = [
 ];
 
 export default function Slide06Kanban() {
+  const [activeStage, setActiveStage] = useState(0);
+  useEffect(() => {
+    const interval = window.setInterval(() => setActiveStage((current) => (current + 1) % stages.length), 3000);
+    return () => window.clearInterval(interval);
+  }, []);
+
   return (
     <SlideFrame number="06" eyebrow="منهجية التطوير" title="المنهجية المستخدمة: كانبان" className="kanban-slide">
-      <div className="kanban-layout">
-        <div className="kanban-panel">
-          <div className="kanban-panel-head"><span><Layers3 size={18} /> تدفّق توضيحي للمهام</span><span className="kanban-live-dot">WORKFLOW</span></div>
-          <div className="kanban-board">
-            {stages.map(({ id, name, detail, className, Icon, task }) => (
-              <div className={`kanban-column ${className}`} key={id}>
-                <div className="kanban-column-title"><span className="kanban-stage-number">{id}</span><b>{name}</b><Icon size={17} /></div>
-                <p>{detail}</p>
-                <div className="kanban-task"><span className="task-marker" /><b>{task}</b><small>مهمة توضيحية</small></div>
-              </div>
-            ))}
-          </div>
-          <div className="kanban-principles"><span>إظهار العمل</span><i /><span>الحدّ من العمل الجاري</span><i /><span>التحسين المستمر</span></div>
+      <section className="kanban-workflow-panel">
+        <div className="kanban-section-heading">
+          <div><span className="kanban-live-dot" /><h3>تدفّق توضيحي للمهام</h3></div>
+          <small>WORKFLOW · CYCLE 3s</small>
         </div>
-        <aside className="kanban-reasons">
-          <p className="eyebrow">لماذا اخترنا كانبان؟</p>
-          <h3>إدارة مرنة وبسيطة للتطوير</h3>
-          <div className="reason-list">
-            {reasons.map(([title, detail], index) => (
-              <div className="reason-item" key={title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p><b>{title}:</b> {detail}</p>
-              </div>
-            ))}
-          </div>
-        </aside>
-      </div>
+        <div className="kanban-stage-row">
+          {stages.map(({ id, title, detail, Icon, tone }, index) => (
+            <button type="button" className={`kanban-stage-card kanban-${tone} ${activeStage === index ? "is-active" : ""}`} key={id} onClick={() => setActiveStage(index)} aria-pressed={activeStage === index}>
+              <div className="kanban-stage-top"><span>{id}</span><Icon size={27} /></div>
+              <h4>{title}</h4><p>{detail}</p><span className="kanban-stage-progress" />
+            </button>
+          ))}
+        </div>
+        <p className="kanban-practices"><b>مبادئ كانبان:</b> إظهار العمل <i /> الحدّ من العمل الجاري <i /> التحسين المستمر</p>
+      </section>
+      <section className="kanban-why-panel">
+        <header><span className="eyebrow">لماذا اخترنا كانبان؟</span><h3>إدارة مرنة وبسيطة للتطوير</h3></header>
+        <div className="kanban-reason-grid">
+          {reasons.map(([title, detail]) => <article className="kanban-reason-card" key={title}><span className="reason-highlight-dot" /><h4>{title}</h4><p>{detail}</p></article>)}
+        </div>
+      </section>
     </SlideFrame>
   );
 }

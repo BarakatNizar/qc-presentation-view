@@ -1,58 +1,35 @@
-# Presentation Plan
+# Qalamoon Compass — revised presentation plan
 
-## Direction
+## Slide order (19 slides)
 
-Build an Arabic-first, browser-based graduation presentation with React, TypeScript, Vite, Reveal.js 6, and the official @revealjs/react wrapper. Preserve the 15 authored slide sections found in the supplied HTML, their sequence, the project terminology, and the original warm dark identity (near-black, amber/gold, mint, ivory).
+1. Cover
+2. Project overview
+3. Project problem — four original horizontal rows
+4. Project objectives — four focused cards
+5. Reference study — full-slide comparison table with highlighted Qalamoon Compass column
+6. Kanban methodology — four stages in a horizontal 3-second automatic highlight cycle, followed by carded reasons
+7. Platform workflow — number and icon above title and description
+8. Use-case UML diagram
+9. Activity diagram — upload project and extract information
+10. Activity diagram — request AI suggestions
+11. Activity diagram — translate project content
+12. Class diagram
+13. General architecture — supplied reference screenshot
+14. Visual identity — supplied QC Light / QC Dark reference screenshot
+15. Application technologies — larger visual stack panel
+16. Service and validation tools — 3D orbit, orbiting service tokens, cursor-responsive QC core
+17. Future directions — title and enlarged cards only
+18. Practical application
+19. Closing
 
-The embedded font and image data were removed from the supplied HTML. This rebuild therefore uses an Arabic font stack with optional online IBM Plex Sans Arabic / Noto Sans Arabic loading, plus original CSS/SVG illustrations. It does not pretend the missing source screenshots or diagrams were recovered.
+## Design rules
 
-## Slide sequence
+- Remove the repeated QALAMOON COMPASS / University / Department top header from every regular slide.
+- Use the existing dark/gold/mint palette, larger Arabic type, and more generous content areas.
+- Prefer the QCArabic family. The source HTML's embedded font URL was stripped, so the deck tries a locally installed QCArabic font and `public/fonts/QCArabic.ttf` before using IBM Plex Sans Arabic.
+- The two newly supplied screenshots are used as complete slide compositions for slides 13 and 14.
+- UML slides show only a title and a large image. Clicking opens a modal viewer with drag-to-pan, mouse-wheel zoom, plus/minus controls, reset, and close.
 
-| # | Slide | Preserved content |
-|---:|---|---|
-| 01 | Cover | University, department, project title, three students, supervisor |
-| 02 | Project overview | Unified academic-project guide, audience, browsing, document analysis, suggestions, translation |
-| 03 | Project problem | New-idea discovery, scattered information, inconsistent descriptions, idea development |
-| 04 | Project objectives | Organize knowledge, facilitate discovery, support idea development, simplify content entry |
-| 05 | Reference study | DSpace@MIT, Cornell, Science Buddies, Qalamoon Compass comparison |
-| 06 | Kanban methodology | Four workflow stages and reasons for choosing Kanban |
-| 07 | Platform workflow | Six steps from project summary to content translation |
-| 08 | Use-case overview | Student, academic supervisor, platform administration, and core capabilities named in the presentation |
-| 09 | General architecture | Next.js layers, services, repositories, authentication, AI/translation providers, PostgreSQL, Redis |
-| 10 | Visual identity | Reconstructed palette and brand treatment based on colors found in the supplied CSS |
-| 11 | Application technologies | TypeScript, Next.js App Router, React, Tailwind/DaisyUI/shadcn, PostgreSQL, Prisma, Redis/Upstash |
-| 12 | Service and validation tools | OpenRouter/Local API, Zod, unpdf/mammoth, bcryptjs, jose, Sonner/Lucide |
-| 13 | Future directions | Integration tests, evaluation of intelligent services, university user testing |
-| 14 | Practical application | Project discovery, document upload/extraction/review, suggestions and translation |
-| 15 | Closing | Thanks and questions |
+## Missing original UML assets
 
-## Design system
-
-- Canvas: 16:9, 1600 × 900 logical pixels.
-- Base: #0E0C09; panel: #1B1711; ivory: #F3EEE3.
-- Primary accent: #FFBA29; mint accent: #63D5AC.
-- RTL layout and Arabic-first typography, with Latin technical terms isolated where needed.
-- Shared slide frame, section label, cards, tables, diagrams, and navigation controls.
-- Motion is restrained and respects reduced-motion preferences.
-
-## Interaction
-
-- The official @revealjs/react wrapper owns slide rendering and Reveal.js lifecycle/synchronization; Reveal.js handles sizing, transitions, and touch navigation.
-- Custom controls provide previous/next, slide overview, notes, fullscreen, and keyboard help.
-- Keyboard: Left / Space = next, Right = previous, Home / End = first / last, O = overview, N = notes, F = fullscreen, Escape = close overlay.
-- Presenter notes are kept alongside slide metadata and can be opened from the toolbar.
-
-## Implementation phases
-
-1. Establish Vite + React + TypeScript + Reveal.js baseline.
-2. Build reusable slide framing, brand mark, and shared content primitives.
-3. Rebuild the 15 slides in source order using editable React components.
-4. Add keyboard/touch controls, overview, notes, fullscreen, and accessible focus states.
-5. Document local development and validate source consistency.
-
-## Deliberate boundaries
-
-- No project facts, metrics, test outcomes, or capabilities are invented.
-- The use-case slide is a high-level visual reconstruction because the original embedded diagram was removed. Its labels are limited to roles and functions named in the supplied presentation.
-- The practical-application slide uses an illustrative interface mockup, not a claim that the original screenshot was recovered.
-- The project is a presentation viewer, not a replacement for the Qalamoon Compass application.
+The accessible uploads included the HTML and two reference screenshots, but not the three activity-diagram image files or the original class-diagram image. Those slide positions and viewer paths are implemented, but the original images must be copied into `public/diagrams/` using the filenames in its README. The use-case slide currently uses a clearly documented schematic recreation from the roles and functions already stated in the presentation; replace it with the original use-case export when available.

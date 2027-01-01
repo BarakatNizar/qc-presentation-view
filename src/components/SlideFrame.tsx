@@ -4,34 +4,35 @@ import { Compass, Sparkles } from "lucide-react";
 
 type SlideFrameProps = {
   number: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lead?: string;
   children: ReactNode;
   className?: string;
+  minimal?: boolean;
 };
 
-export function SlideFrame({ number, eyebrow, title, lead, children, className = "" }: SlideFrameProps) {
+export function SlideFrame({
+  number,
+  eyebrow,
+  title,
+  lead,
+  children,
+  className = "",
+  minimal = false,
+}: SlideFrameProps) {
   return (
-    <div className="qc-slide">
-      <div className={`slide-frame ${className}`}>
-        <div className="slide-topline">
-          <span className="topline-brand"><Compass size={17} /> QALAMOON COMPASS</span>
-          <span className="topline-course">جامعة القلمون الخاصة <i /> هندسة تقانة المعلومات</span>
-        </div>
+    <section className={`qc-slide ${className}`} aria-label={title}>
+      <div className={`slide-frame ${minimal ? "slide-frame-minimal" : ""}`}>
         <header className="slide-heading">
-          <p className="eyebrow">{eyebrow}</p>
+          {!minimal && eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
           <h2>{title}</h2>
-          {lead ? <p className="slide-lead">{lead}</p> : null}
+          {!minimal && lead ? <p className="slide-lead">{lead}</p> : null}
         </header>
         <div className="slide-content">{children}</div>
-        <div className="slide-footer">
-          <span>بوصلة القلمون</span>
-          <span className="footer-line" />
-          <span className="slide-number">{number} <b>/ 15</b></span>
-        </div>
+        {!minimal ? <span className="slide-number" aria-label={`الشريحة ${number}`}>{number}</span> : null}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -67,7 +68,7 @@ export function IconCard({
   return (
     <article className={`icon-card tone-${tone}`}>
       <div className="icon-card-top">
-        <span className="icon-well"><Icon size={25} strokeWidth={1.8} /></span>
+        <span className="icon-well"><Icon size={28} strokeWidth={1.8} /></span>
         {number ? <span className="card-number">{number}</span> : <Sparkles size={16} className="card-spark" />}
       </div>
       <h3>{title}</h3>

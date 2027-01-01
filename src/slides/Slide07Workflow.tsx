@@ -1,4 +1,4 @@
-import { FileText, FileSearch, ClipboardCheck, Search, WandSparkles, Languages, ArrowLeft } from "lucide-react";
+import { FileText, FileSearch, ClipboardCheck, Search, WandSparkles, Languages } from "lucide-react";
 import { SlideFrame } from "../components/SlideFrame";
 
 const steps = [
@@ -12,17 +12,15 @@ const steps = [
 
 export default function Slide07Workflow() {
   return (
-    <SlideFrame number="07" eyebrow="من الإدخال إلى الاستفادة" title="سير العمل داخل المنصة">
-      <div className="workflow-grid">
+    <SlideFrame number="07" eyebrow="من الإدخال إلى الاستفادة" title="سير العمل داخل المنصة" className="workflow-slide">
+      <div className="workflow-grid workflow-grid-reordered">
         {steps.map(({ id, title, detail, Icon, tone }) => (
           <article className={`workflow-step workflow-${tone}`} key={id}>
-            <div className="workflow-step-top"><span>{id}</span><i><Icon size={25} /></i></div>
-            <h3>{title}</h3>
-            <p>{detail}</p>
+            <div className="workflow-step-top"><span>{id}</span><i><Icon size={29} /></i></div>
+            <h3>{title}</h3><p>{detail}</p>
           </article>
         ))}
       </div>
-      <div className="workflow-loop"><span>تدفّق مترابط</span><ArrowLeft size={17} /><b>من توثيق الفكرة إلى استكشافها وتطويرها</b></div>
     </SlideFrame>
   );
 }
