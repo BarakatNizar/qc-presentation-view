@@ -1671,6 +1671,7 @@ textarea,
   min-width: 0;
   display: flex;
   flex-direction: column;
+  height: 100%;
   padding: 18px 0 0;
 }
 .kanban-reference-workflow > h3 {
@@ -1685,6 +1686,7 @@ textarea,
   display: flex;
   flex-direction: column;
   gap: 8px;
+  height: 80%;
 }
 .kanban-reference-stage-wrap {
   flex: 1 1 0;
@@ -1771,22 +1773,23 @@ textarea,
 }
 .kanban-reference-why {
   min-width: 0;
+  height: 80%;
   min-height: 0;
-  padding: 86px 48px 45px;
   border: 1px solid rgba(255, 186, 41, .25);
   border-radius: 20px;
   background: rgba(24, 22, 15, .68);
   display: flex;
   flex-direction: column;
+  padding: 86px 48px 45px;
 }
 .kanban-reference-kicker {
-  margin: 0 0 25px;
+  margin:   25px;
   color: #ffbd36;
   font-size: 23px;
   font-weight: 800;
 }
 .kanban-reference-why > h3 {
-  margin: 0 0 29px;
+  margin: 10px 10px 29px;
   color: #f4eee4;
   font-size: 35px;
   line-height: 1.4;
@@ -1794,7 +1797,7 @@ textarea,
 }
 .kanban-reference-reasons {
   margin: 0;
-  padding: 0;
+  padding: 0 50px;
   display: flex;
   flex-direction: column;
   gap: 19px;

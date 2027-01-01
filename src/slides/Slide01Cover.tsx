@@ -32,21 +32,6 @@ export default function Slide01Cover() {
               </div>
             </div>
           </div>
-          {/* <div className="cover-emblem" aria-hidden="true">
-            <div className="emblem-ring emblem-ring-a" />
-            <div className="emblem-ring emblem-ring-b" />
-            <div className="emblem-face">
-              <span className="emblem-north">N</span>
-              <span className="emblem-east">E</span>
-              <span className="emblem-south">S</span>
-              <span className="emblem-west">W</span>
-              <Compass size={238} strokeWidth={0.75} />
-              <div className="emblem-center"><Sparkles size={26} /></div>
-            </div>
-            <span className="emblem-orbit-dot" />
-            <span className="emblem-orbit-dot mint-dot" />
-          </div> */}
-         
         </div>
         <div className="compass-world" aria-hidden="true">
             <div className="orbit orbit-a">

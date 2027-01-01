@@ -15,7 +15,7 @@ export function BrandLockup({ light = false }: { light?: boolean }) {
 export function UniversityLockup() {
   return (
     <div className="university-lockup">
-      <img src="/public/University of Kalamoon Logo.png" style={{backgroundColor:"white", width:"72px", padding:"5px", borderRadius:"4px", border:"2px solid orange" }} />
+      <img src="University of Kalamoon Logo.png" style={{backgroundColor:"white", width:"72px", padding:"5px", borderRadius:"4px", border:"2px solid orange" }} />
       <span>
         <strong>جامعة القلمون الخاصة</strong>
         <small>كلية الهندسة — قسم هندسة تقانة المعلومات</small>
