@@ -18,11 +18,12 @@ import Slide15Technology from "./Slide15Technology";
 import Slide16Services from "./Slide16Services";
 import Slide17Future from "./Slide17Future";
 import Slide18Demo from "./Slide18Demo";
+import Slide19Videos from "./Slide19Videos";
 import Slide19Closing from "./Slide19Closing";
 const components: ComponentType[] = [
   Slide01Cover,Slide02Overview,Slide03Problem,Slide04Objectives,Slide05ReferenceStudy,
   Slide06Kanban,Slide07Workflow,Slide08UseCases,Slide09ActivityUpload,Slide10ActivitySuggestions,
   Slide11ActivityTranslation,Slide12ClassDiagram,Slide13Architecture,Slide14Identity,
-  Slide15Technology,Slide16Services,Slide17Future,Slide18Demo,Slide19Closing,
+  Slide15Technology,Slide16Services,Slide17Future,Slide18Demo,Slide19Videos,Slide19Closing,
 ];
 export const slideDeck = slideMeta.map((meta,index)=>({...meta,Component:components[index]}));
