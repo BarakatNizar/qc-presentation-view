@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, CheckCircle2, CircleDot, ClipboardList, Eye } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { SlideFrame } from "../components/SlideFrame";
 
 const stages = [
-  { id: "01", title: "قائمة العمل", detail: "تجميع المهام وترتيب أولوياتها.", Icon: ClipboardList, tone: "gold" },
-  { id: "02", title: "قيد التنفيذ", detail: "سحب مهمة مع مراعاة حد العمل الجاري.", Icon: CircleDot, tone: "blue" },
-  { id: "03", title: "المراجعة والتحقق", detail: "مراجعة الناتج والتحقق من المتطلبات.", Icon: Eye, tone: "violet" },
-  { id: "04", title: "مكتمل", detail: "إغلاق المهمة بعد استيفاء معاييرها.", Icon: CheckCircle2, tone: "mint" },
+  { id: "01", title: "قائمة العمل", detail: "تجميع المهام وترتيب أولوياتها." },
+  { id: "02", title: "قيد التنفيذ", detail: "سحب مهمة مع مراعاة حد العمل الجاري." },
+  { id: "03", title: "المراجعة والتحقق", detail: "مراجعة الناتج والتحقق من المتطلبات." },
+  { id: "04", title: "مكتمل", detail: "إغلاق المهمة بعد استيفاء معاييرها." },
 ];
 
 export default function Slide06Kanban() {
@@ -26,7 +26,7 @@ export default function Slide06Kanban() {
         <section className="kanban-reference-workflow" aria-label="تدفّق توضيحي للمهام">
           <h3>تدفّق توضيحي للمهام</h3>
           <div className="kanban-reference-stage-list">
-            {stages.map(({ id, title, detail, Icon }, index) => (
+            {stages.map(({ id, title, detail }, index) => (
               <div className="kanban-reference-stage-wrap" key={id}>
                 <button
                   type="button"
@@ -35,11 +35,10 @@ export default function Slide06Kanban() {
                   aria-pressed={activeStage === index}
                 >
                   <span className="kanban-reference-stage-number">{id}</span>
-                  <span className="kanban-reference-stage-copy">
+                  <div className="kanban-reference-stage-copy">
                     <h4>{title}</h4>
                     <p>{detail}</p>
-                  </span>
-                  <span className="sr-only"><Icon size={20} /></span>
+                  </div>
                 </button>
                 {index < stages.length - 1 ? <ChevronDown className="kanban-reference-arrow" aria-hidden="true" /> : null}
               </div>
