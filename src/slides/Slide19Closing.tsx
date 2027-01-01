@@ -10,7 +10,7 @@ export default function Slide19Closing() {
         <p className="closing-subtitle">يسعدنا الإجابة عن أسئلتكم</p><div className="closing-divider"/>
         <div className="closing-question"><MessageCircleQuestion size={20}/><span>نقاش وأسئلة</span></div><BrandLockup/>
       </div>
-      <span className="closing-page">19 / 19</span>
+      <span className="closing-page">20 / 20</span>
     </section>
   );
 }
