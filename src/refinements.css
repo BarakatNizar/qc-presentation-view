@@ -21,7 +21,23 @@
   font-weight: 700;
   font-display: swap;
 }
-/* @font-face {
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/Tajawal-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/Tajawal-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Tajawal";
   src: url("/fonts/Tajawal-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -43,7 +59,23 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-} */
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/Tajawal-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/Tajawal-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   font-family: "QCArabic", "Tajawal", "IBM Plex Sans Arabic", "Noto Sans Arabic",
@@ -57,8 +89,7 @@ body,
 button,
 input,
 textarea {
-  font-family: "QCArabic", "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma,
-    sans-serif;
+  font-family: "QCArabic", "Tajawal", "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
 }
 .reveal .slides section,
 .reveal .slides section * {
@@ -1597,4 +1628,312 @@ textarea {
   border: 5px solid white;
   background: white;
   border-radius: 3px;
+}
+
+
+/* Reliable font priority: embedded original font first, local Tajawal second.
+   Reveal.js defines its own typeface, so explicitly override its slide subtree. */
+html,
+body,
+button,
+input,
+textarea,
+.presentation-app,
+.reveal,
+.reveal .slides,
+.reveal .slides section,
+.reveal .slides section * {
+  font-family: "QCArabic", "Tajawal", "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, sans-serif !important;
+}
+
+/* Slide 06 — match the original two-column Kanban composition. */
+.kanban-slide .slide-heading {
+  min-height: 112px;
+  margin-bottom: 12px;
+}
+.kanban-slide .slide-heading h2 {
+  font-size: 58px !important;
+  line-height: 1.2;
+}
+.kanban-slide .slide-number {
+  display: none;
+}
+.kanban-reference-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 54px;
+  direction: rtl;
+  align-items: stretch;
+}
+.kanban-reference-workflow {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 0 0;
+}
+.kanban-reference-workflow > h3 {
+  margin: 0 0 17px;
+  color: #e7dece;
+  font-size: 28px;
+  font-weight: 700;
+}
+.kanban-reference-stage-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kanban-reference-stage-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.kanban-reference-stage {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 17px;
+  padding: 12px 23px;
+  border: 1px solid rgba(255, 186, 41, .18);
+  border-radius: 12px;
+  color: #eee5d7;
+  background: linear-gradient(110deg, rgba(33, 26, 17, .9), rgba(24, 20, 14, .82));
+  text-align: right;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color .35s ease, background .35s ease, box-shadow .35s ease, transform .35s ease;
+}
+.kanban-reference-stage.is-active {
+  border-color: rgba(255, 186, 41, .95);
+  background: linear-gradient(110deg, rgba(70, 48, 17, .53), rgba(30, 24, 15, .95));
+  box-shadow: 0 0 0 1px rgba(255, 186, 41, .08), 0 12px 28px rgba(0, 0, 0, .18);
+  transform: translateY(-1px);
+}
+.kanban-reference-stage::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f8c451, #e59b20);
+}
+.kanban-reference-stage.is-active::after {
+  width: 100%;
+  transition: width 3s linear;
+}
+.kanban-reference-stage-number {
+  color: #c6a461;
+  font-size: 31px;
+  line-height: 1;
+  font-weight: 800;
+  text-align: center;
+  direction: ltr;
+}
+.kanban-reference-stage.is-active .kanban-reference-stage-number {
+  color: #ffbf37;
+}
+.kanban-reference-stage-copy h4 {
+  margin: 0 0 5px;
+  color: #f0e9df;
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+.kanban-reference-stage-copy p {
+  margin: 0;
+  color: #bfb3a1;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.kanban-reference-arrow {
+  flex: 0 0 20px;
+  height: 20px;
+  align-self: center;
+  color: #9c7a3b;
+  stroke-width: 1.8;
+}
+.kanban-reference-principles {
+  margin: 16px 0 0;
+  color: #b8ac9b;
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: right;
+}
+.kanban-reference-why {
+  min-width: 0;
+  min-height: 0;
+  padding: 86px 48px 45px;
+  border: 1px solid rgba(255, 186, 41, .25);
+  border-radius: 20px;
+  background: rgba(24, 22, 15, .68);
+  display: flex;
+  flex-direction: column;
+}
+.kanban-reference-kicker {
+  margin: 0 0 25px;
+  color: #ffbd36;
+  font-size: 23px;
+  font-weight: 800;
+}
+.kanban-reference-why > h3 {
+  margin: 0 0 29px;
+  color: #f4eee4;
+  font-size: 35px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+.kanban-reference-reasons {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  list-style: none;
+}
+.kanban-reference-reasons li {
+  position: relative;
+  padding-right: 22px;
+  color: #bdb3a5;
+  font-size: 20px;
+  line-height: 1.7;
+}
+.kanban-reference-reasons li::before {
+  content: "";
+  position: absolute;
+  top: .82em;
+  right: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffbd35;
+  box-shadow: 0 0 12px rgba(255, 189, 53, .25);
+}
+.kanban-reference-reasons strong {
+  color: #f0e9df;
+  font-weight: 800;
+}
+
+/* Slide 17 — reproduce the minimal, three-column future-roadmap reference. */
+.reveal .slides section.qc-slide.future-reference-slide {
+  width: 1600px;
+  height: 900px;
+  background:
+    radial-gradient(ellipse at 8% 37%, rgba(119, 67, 12, .28), transparent 43%),
+    radial-gradient(ellipse at 78% 6%, rgba(42, 33, 20, .14), transparent 38%),
+    #0d0c09;
+}
+.future-reference-canvas {
+  position: relative;
+  width: 1600px;
+  height: 900px;
+  padding: 48px 76px 60px;
+  overflow: hidden;
+  direction: rtl;
+  text-align: right;
+}
+.future-reference-mark {
+  position: absolute;
+  top: 57px;
+  left: 78px;
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 186, 41, .14);
+  border-radius: 50%;
+  color: #f4b52f;
+  background: rgba(12, 11, 9, .64);
+  transform: rotate(-24deg);
+}
+.future-reference-mark::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(255, 186, 41, .12);
+  border-radius: 50%;
+}
+.future-reference-heading h2 {
+  margin: 0;
+  color: #f4eee4;
+  font-size: 58px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+.future-reference-heading p {
+  margin: 34px 0 0;
+  color: #c4b8a8;
+  font-size: 29px;
+  line-height: 1.55;
+}
+.future-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 62px;
+  margin-top: 113px;
+}
+.future-reference-item {
+  min-width: 0;
+  text-align: right;
+}
+.future-reference-number {
+  display: block;
+  color: #ffbb32;
+  font-size: 88px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  direction: ltr;
+  text-align: right;
+}
+.future-reference-rule {
+  position: relative;
+  height: 1px;
+  margin: 24px 0 31px;
+  background: linear-gradient(90deg, rgba(155, 116, 48, .42), rgba(184, 135, 47, .28));
+}
+.future-reference-rule::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: var(--dot-position, 12%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f6b72e;
+  box-shadow: 0 0 8px rgba(246, 183, 46, .22);
+}
+.future-reference-item:nth-child(2) .future-reference-rule::after { --dot-position: 84%; }
+.future-reference-item:nth-child(3) .future-reference-rule::after { --dot-position: 28%; }
+.future-reference-item h3 {
+  margin: 0 0 23px;
+  color: #f2ece2;
+  font-size: 31px;
+  line-height: 1.45;
+  font-weight: 800;
+}
+.future-reference-item p {
+  margin: 0;
+  color: #c1b6a7;
+  font-size: 25px;
+  line-height: 1.8;
+}
+@media (max-width: 900px) {
+  .kanban-reference-layout { gap: 22px; }
+  .kanban-reference-why { padding: 44px 28px 30px; }
+  .kanban-reference-reasons li { font-size: 18px; }
+  .future-reference-grid { gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kanban-reference-stage,
+  .kanban-reference-stage::after { transition-duration: .01ms !important; }
 }
