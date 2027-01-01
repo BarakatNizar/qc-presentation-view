@@ -26,7 +26,7 @@ export function SlideFrame({
       <div className={`slide-frame ${minimal ? "slide-frame-minimal" : ""}`}>
         <header className="slide-heading">
           {!minimal && eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-          <h2>{title}</h2>
+          <h2 style={{fontSize:"46px"}}>{title}</h2>
           {!minimal && lead ? <p className="slide-lead">{lead}</p> : null}
         </header>
         <div className="slide-content">{children}</div>
@@ -68,10 +68,10 @@ export function IconCard({
   return (
     <article className={`icon-card tone-${tone}`}>
       <div className="icon-card-top">
-        <span className="icon-well"><Icon size={28} strokeWidth={1.8} /></span>
         {number ? <span className="card-number">{number}</span> : <Sparkles size={16} className="card-spark" />}
+        <h3 style={{width:"100%", marginRight:"20px"}}>{title}</h3>
+        <span className="icon-well"><Icon size={28} strokeWidth={1.8} /></span>
       </div>
-      <h3>{title}</h3>
       <p>{description}</p>
     </article>
   );
