@@ -1,4 +1,4 @@
-import { ArrowUpLeft, FileUp, FolderKanban, GraduationCap, Layers3, Play, Settings2, ShieldCheck, Sparkles, UsersRound, Workflow } from "lucide-react";
+import { ArrowUpLeft, FolderKanban, GraduationCap, Layers3, Play, ShieldCheck, Workflow } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SlideFrame } from "../components/SlideFrame";
 
